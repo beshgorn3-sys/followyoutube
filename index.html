@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الفيديوهات التعليمية</title>
+    <!-- ربط ملف التنسيقات الخارجي -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- حاوية التطبيق الرئيسية -->
+    <div id="app-container">
+
+        <!-- 1. شاشة تسجيل الدخول -->
+        <div id="login-container" class="view active-view">
+            <div class="card">
+                <h2>تسجيل الدخول</h2>
+                <p>الرجاء إدخال اسمك الكامل للمتابعة:</p>
+                <input type="text" id="studentNameInput" placeholder="اكتب اسمك هنا" />
+                <button id="login-btn">دخول</button>
+            </div>
+        </div>
+
+        <!-- 2. شاشة قائمة الفيديوهات -->
+        <div id="video-list-container" class="view">
+            <div class="header">
+                <h2>قائمة الفيديوهات</h2>
+                <p>مرحباً <strong id="studentNameDisplay"></strong>! اختر فيديو لبدء المشاهدة.</p>
+            </div>
+            <div id="video-list" class="card-list">
+                <!-- سيتم ملء الفيديوهات هنا بواسطة JavaScript -->
+                <div class="loader"></div>
+            </div>
+        </div>
+
+        <!-- 3. شاشة مشغل الفيديو والأسئلة -->
+        <div id="video-player-container" class="view">
+            <button id="back-to-list-btn" class="back-btn"> &larr; العودة إلى القائمة</button>
+            <h2 id="video-title"></h2>
+            <div id="player-wrapper">
+                <div id="player"></div>
+            </div>
+            
+            <div id="qa-section">
+                <h3>الأسئلة والأجوبة</h3>
+                <div id="questions-list">
+                    <div class="loader"></div>
+                </div>
+                <div class="card">
+                    <h4>اطرح سؤالاً جديداً</h4>
+                    <textarea id="question-text" rows="3" placeholder="اكتب سؤالك هنا..."></textarea>
+                    <button id="submit-question-btn">إرسال السؤال</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- تحميل مكتبة يوتيوب -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- تحميل ملف الجافاسكريبت الرئيسي (سنقوم بإنشائه في الخطوة التالية ) -->
+    <script src="script.js"></script>
+</body>
+</html>
